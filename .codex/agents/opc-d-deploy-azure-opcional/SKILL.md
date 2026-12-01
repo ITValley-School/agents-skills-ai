@@ -173,11 +173,12 @@ curl -s https://app-{nome}.azurewebsites.net/api/{endpoint}
 ```
 
 ### 10. Notificar por email
-Ao concluir, enviar notificacao via SendNotification API:
+Ao concluir, enviar notificacao via SendNotification API.
+> O token NUNCA fica escrito aqui. Antes do curl: `set -a; source ~/.config/fabrica/segredos-itvalley.env; set +a` (variável SENDNOTIFICATION_TOKEN).
 ```bash
 curl -X POST https://app-sendnotificationcarlos.azurewebsites.net/api/notify \
   -H "Content-Type: application/json" \
-  -H "Authorization: Bearer itvalley-notify-2026-secret" \
+  -H "Authorization: Bearer $SENDNOTIFICATION_TOKEN" \
   -d '{
     "subject": "Deploy concluido - app-{nome}",
     "message": "O sistema app-{nome} foi publicado com sucesso.\n\nURL: https://app-{nome}.azurewebsites.net\nRepo: https://github.com/cacaviana/{repo}\nStatus: rodando em producao"
